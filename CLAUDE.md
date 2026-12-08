@@ -66,7 +66,7 @@ Release runs after every successful CI run on `main`, daily at 05:00 UTC (to pic
 
 ## Dependency updates
 
-Dependabot opens grouped PRs weekly, waiting 5 days (`cooldown`) before adopting a new version. Runtime dependencies get `fix(deps): …` (→ patch release), dev dependencies `chore(deps): …`, GitHub Actions `ci(deps): …` (no release). The `auto-merge` job in `ci.yml` runs only after `CI result` succeeded (path-filtered jobs that were skipped still count as passed) and enables auto-merge for patch and minor updates, pinned to the tested head commit. This does not depend on a ruleset. Majors and unknown update types need a manual review.
+Dependabot opens grouped PRs weekly, waiting 5 days (`cooldown`) before adopting a new version. Runtime dependencies get `fix(deps): …` (→ patch release), dev dependencies `chore(deps): …`, GitHub Actions `ci(deps): …` (no release). The `auto-merge` job in `ci.yml` runs only after `CI result` succeeded (path-filtered jobs that were skipped still count as passed) and merges patch and minor updates, plus majors of dev dependencies, pinned to the tested head commit. This does not depend on a ruleset. Majors of runtime dependencies, release tooling (`semantic-release`, `conventional-changelog-*`) and GitHub Actions, as well as unknown update types, need a manual review. When adding a dev dependency that only runs at release time or is also a peer dependency, exclude it in the `auto-merge` job.
 
 Required checks on `main` (ruleset, created once per repo by `scripts/setup-ruleset.sh`): `CI result` (aggregates all CI jobs, path-filtered jobs count as passed when skipped) and `Validate PR title`. Actions are pinned to commit SHAs; Dependabot keeps them up to date.
 
