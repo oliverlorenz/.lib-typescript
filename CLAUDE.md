@@ -32,9 +32,9 @@ npm run lint:audit    # audit-ci — fail on high-severity dependency vulnerabil
 npm run check:all     # run all git hooks locally
 ```
 
-Git hooks: pre-commit runs `test`; pre-push runs `lint:eslint && lint:prettier && test`.
+Git hooks: pre-commit runs `lint:eslint && lint:prettier` (fast); pre-push runs `lint:eslint && lint:prettier && test` (full build + coverage).
 
-**Before every commit:** run `npm run lint:eslint && npm run lint:prettier` and fix all issues first. The pre-push hook will catch failures anyway, but fixing them before commit avoids a broken commit history.
+The pre-commit hook already enforces eslint and prettier, so a broken commit history is caught before it happens. The full test suite with coverage only runs on push — don't wait for it to catch a lint issue.
 
 ## Release & versioning
 
