@@ -47,7 +47,7 @@ jobs:
         id: template-check
         run: |
           if grep -q '<REPO_NAME>' package.json; then
-            echo "This is the .lib-typescript template repo itself (package.json still has <REPO_NAME> placeholders) — skipping release."
+            echo "package.json still has <REPO_NAME> placeholders — skipping release. In a repo generated from the template, run scripts/init-from-template.sh and push."
             echo "is_template=true" >> "$GITHUB_OUTPUT"
           else
             echo "is_template=false" >> "$GITHUB_OUTPUT"
