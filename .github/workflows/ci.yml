@@ -35,6 +35,9 @@ jobs:
           filters: |
             src:
               - 'src/**'
+              - '.github/workflows/**'
+              - 'tsconfig.test.json'
+              - '.npmrc'
               - 'tsconfig.json'
               - 'eslint.config.mjs'
               - 'vitest.config.ts'
@@ -46,9 +49,15 @@ jobs:
             docs:
               - '*.md'
               - 'scripts/lint-readme.mjs'
+              - '.github/workflows/**'
+              - '.markdownlint.json'
+              - 'package.json'
+              - 'package-lock.json'
             deps:
               - 'package.json'
               - 'package-lock.json'
+              - '.github/workflows/**'
+              - '.npmrc'
 
   lint-code:
     name: lint / ${{ matrix.linter }}
