@@ -16,7 +16,7 @@ There is deliberately no bootstrap workflow: `GITHUB_TOKEN` cannot push workflow
 ## Commands
 
 ```bash
-npm test              # build + vitest with coverage (also runs on pre-commit)
+npm test              # build + vitest with coverage (also runs on pre-push)
 npm run test:watch    # vitest watch mode with HTML coverage
 npm run build         # tsc compile → dist/
 npm run lint:eslint   # ESLint (also runs on pre-push)
